@@ -1,5 +1,7 @@
 /** 下载条目的展示工具，页面与后台共用。 */
 
+import { t, getLang } from './i18n.js';
+
 const UNITS = ['B', 'KB', 'MB', 'GB', 'TB'];
 
 export function formatBytes(bytes, { decimals } = {}) {
@@ -19,14 +21,14 @@ export function formatSpeed(bytesPerSecond) {
 
 export function formatEta(seconds) {
   const value = Math.round(Number(seconds));
-  if (!Number.isFinite(value) || value <= 0) return '即将完成';
-  if (value < 60) return `约 ${value} 秒`;
+  if (!Number.isFinite(value) || value <= 0) return t('即将完成');
+  if (value < 60) return t('约 {n} 秒', { n: value });
   const minutes = Math.floor(value / 60);
   const rest = value % 60;
-  if (minutes < 60) return rest ? `约 ${minutes} 分 ${rest} 秒` : `约 ${minutes} 分`;
+  if (minutes < 60) return rest ? t('约 {m} 分 {s} 秒', { m: minutes, s: rest }) : t('约 {m} 分', { m: minutes });
   const hours = Math.floor(minutes / 60);
   const min = minutes % 60;
-  return min ? `约 ${hours} 小时 ${min} 分` : `约 ${hours} 小时`;
+  return min ? t('约 {h} 小时 {m} 分', { h: hours, m: min }) : t('约 {h} 小时', { h: hours });
 }
 
 export function formatShortEta(seconds) {
@@ -45,7 +47,7 @@ export function formatPercent(ratio) {
 
 export function formatClock(timestamp) {
   if (!timestamp) return '';
-  return new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(timestamp));
+  return new Intl.DateTimeFormat(getLang() === 'en' ? 'en-US' : 'zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(timestamp));
 }
 
 export function dayBucket(timestamp) {
@@ -54,12 +56,12 @@ export function dayBucket(timestamp) {
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const target = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
   const diff = Math.round((start - target) / 86400000);
-  if (diff <= 0) return { key: 'today', label: '今天' };
-  if (diff === 1) return { key: 'yesterday', label: '昨天' };
-  if (diff < 7) return { key: 'week', label: `${diff} 天前` };
+  if (diff <= 0) return { key: 'today', label: t('今天') };
+  if (diff === 1) return { key: 'yesterday', label: t('昨天') };
+  if (diff < 7) return { key: 'week', label: t('{n} 天前', { n: diff }) };
   return {
     key: 'earlier',
-    label: new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
+    label: new Intl.DateTimeFormat(getLang() === 'en' ? 'en-US' : 'zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
   };
 }
 
@@ -72,15 +74,15 @@ export function formatMoment(timestamp) {
 export function hostOf(url) {
   try {
     const parsed = new URL(url);
-    if (parsed.protocol === 'blob:' || parsed.protocol === 'data:') return '本地生成';
+    if (parsed.protocol === 'blob:' || parsed.protocol === 'data:') return t('本地生成');
     return parsed.hostname.replace(/^www\./, '') || parsed.protocol.replace(':', '');
   } catch {
-    return '未知来源';
+    return t('未知来源');
   }
 }
 
 export function basename(path) {
-  if (!path) return '未命名文件';
+  if (!path) return t('未命名文件');
   const clean = String(path).split(/[?#]/)[0];
   const parts = clean.split(/[\\/]/).filter(Boolean);
   return decodeURIComponent(parts[parts.length - 1] || clean);
@@ -136,7 +138,7 @@ export function fileKind(name, mime) {
     else if (mime.includes('zip') || mime.includes('compressed') || mime.includes('tar')) kind = 'archive';
     else if (mime.includes('pdf') || mime.includes('word') || mime.includes('sheet') || mime.includes('presentation')) kind = 'doc';
   }
-  return { kind, label: KIND_LABELS[kind], icon: KIND_ICONS[kind], extension: ext };
+  return { kind, label: t(KIND_LABELS[kind]), icon: KIND_ICONS[kind], extension: ext };
 }
 
 const ERRORS = {
@@ -172,8 +174,8 @@ const ERRORS = {
 };
 
 export function errorText(error) {
-  if (!error) return '未知错误';
-  return ERRORS[error] || String(error).replace(/_/g, ' ').toLowerCase();
+  if (!error) return t('未知错误');
+  return t(ERRORS[error]) || String(error).replace(/_/g, ' ').toLowerCase();
 }
 
 export function isSafeHttpUrl(url) {

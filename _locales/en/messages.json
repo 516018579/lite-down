@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "Lite Down · Lite Download",
+    "description": "Extension name"
+  },
+  "extShortName": {
+    "message": "Lite Down",
+    "description": "Short extension name"
+  },
+  "extDescription": {
+    "message": "A quiet, beautiful download manager: takes over your downloads list, notifies you when things finish or fail, with just the right sound.",
+    "description": "Extension description"
+  },
+  "commandOpenManager": {
+    "message": "Open the Lite Down download manager",
+    "description": "Keyboard shortcut description"
+  }
+}

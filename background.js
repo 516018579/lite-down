@@ -1,5 +1,6 @@
 import { getSettings } from './assets/js/settings.js';
 import { basename, hostOf, errorText } from './assets/js/downloads-utils.js';
+import { t } from './assets/js/i18n.js';
 
 const MANAGER_PAGE = 'downloads.html';
 const SOUND_PAGE = 'offscreen.html';
@@ -31,7 +32,7 @@ async function refreshBadge() {
     const count = items.length;
     const text = count === 0 ? '' : count > 99 ? '99+' : String(count);
     await chrome.action.setBadgeText({ text });
-    await chrome.action.setTitle({ title: count ? `Lite Down · ${count} 个下载中` : 'Lite Down · 轻下载' });
+    await chrome.action.setTitle({ title: count ? t('Lite Down · {n} 个下载中', { n: count }) : t('Lite Down · 轻下载') });
   } catch (error) { /* ignore */ }
 }
 
@@ -120,7 +121,7 @@ async function playSound(kind) {
 }
 
 function shortName(name) {
-  const value = String(name || '未命名文件');
+  const value = String(name || t('未命名文件'));
   return value.length > 72 ? `${value.slice(0, 69)}…` : value;
 }
 
@@ -128,9 +129,9 @@ async function showNotification(id, kind, item, name) {
   const notificationId = `ld:${id}`;
   const isComplete = kind === 'complete';
   const buttons = isComplete
-    ? [{ title: '打开文件' }, { title: '打开 Lite Down' }]
-    : [{ title: '重试下载' }, { title: '打开 Lite Down' }];
-  const title = isComplete ? '下载完成' : '下载中断';
+    ? [{ title: t('打开文件') }, { title: t('打开 Lite Down') }]
+    : [{ title: t('重试下载') }, { title: t('打开 Lite Down') }];
+  const title = isComplete ? t('下载完成') : t('下载中断');
   const message = isComplete
     ? `${shortName(name)}\n${formatDownloadSize(item)}`
     : `${shortName(name)}\n${errorText(item.error)}`;
@@ -159,7 +160,7 @@ async function showNotification(id, kind, item, name) {
 }
 
 function formatDownloadSize(item) {
-  if (!Number.isFinite(item.fileSize) || item.fileSize <= 0) return '已保存';
+  if (!Number.isFinite(item.fileSize) || item.fileSize <= 0) return t('已保存');
   const units = ['B', 'KB', 'MB', 'GB', 'TB'];
   let value = item.fileSize;
   let index = 0;
@@ -177,7 +178,7 @@ async function handleFinished(id, state) {
   } catch (error) { /* ignore */ }
   if (!item) return;
 
-  const name = basename(item.filename) || basename(item.url) || '未命名文件';
+  const name = basename(item.filename) || basename(item.url) || t('未命名文件');
 
   if (state === 'complete') {
     if (settings.notifyComplete && await markOnce(`notice:${id}`)) {

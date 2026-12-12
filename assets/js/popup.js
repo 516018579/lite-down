@@ -1,6 +1,9 @@
 import { getSettings, applyAppearance, patchSettings, resolveTheme } from './settings.js';
 import { iconMarkup, hydrateIcons, LOGO_MARK } from './icons.js';
 import { formatBytes, formatPercent, formatSpeed, basename, fileKind, hostOf } from './downloads-utils.js';
+import { initI18n } from './i18n.js';
+
+initI18n();
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const EXTENSION = typeof chrome !== 'undefined' && Boolean(chrome.downloads?.search);
@@ -80,7 +83,7 @@ function statusText(item) {
   if (isMissing(item)) return '文件已不在';
   if (item.state === 'complete') return '完成';
   if (item.state === 'interrupted') return '中断';
-  if (item.paused) return '暂停';
+  if (item.paused) return '已暂停';
   const ratio = ratioOf(item);
   return ratio === null ? '下载中' : formatPercent(ratio);
 }
@@ -778,7 +781,7 @@ async function boot() {
   hydrateIcons(document);
   $('#popup-shortcut').textContent = 'Ctrl J';
   const manifest = typeof chrome !== 'undefined' ? chrome.runtime?.getManifest?.() : null;
-  setText('#popup-version', `v${manifest?.version || '1.4.0'}`);
+  setText('#popup-version', `v${manifest?.version || '1.5.0'}`);
 
   try {
     state.settings = await getSettings();

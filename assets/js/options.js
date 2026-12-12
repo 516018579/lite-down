@@ -3,6 +3,9 @@ import {
   watchSystemTheme, hasDownloadsApi, DEFAULT_SETTINGS
 } from './settings.js';
 import { hydrateIcons, LOGO_MARK } from './icons.js';
+import { initI18n } from './i18n.js';
+
+initI18n();
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -285,7 +288,7 @@ async function boot() {
   $('#logo-mark').innerHTML = LOGO_MARK;
   hydrateIcons(document);
   const manifest = typeof chrome !== 'undefined' ? chrome.runtime?.getManifest?.() : null;
-  const version = manifest?.version || '1.4.0';
+  const version = manifest?.version || '1.5.0';
   document.querySelectorAll('[data-version]').forEach((node) => { node.textContent = version; });
 
   state.settings = await getSettings();
