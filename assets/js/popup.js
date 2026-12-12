@@ -686,8 +686,11 @@ async function openItem(id) {
     window.setTimeout(() => window.close(), 120);
   } catch (error) {
     console.warn('[Lite Down] 打开文件失败', error);
-    markMissing(item.id);
-    showToast('无法打开文件，可能已被移动或删除', 'error');
+    if (!(await verifyExists(item.id))) {
+      showToast('文件已被移动或删除', 'error');
+    } else {
+      showToast('无法打开文件，请检查系统默认应用', 'error');
+    }
   }
 }
 
@@ -805,7 +808,7 @@ async function boot() {
   hydrateIcons(document);
   $('#popup-shortcut').textContent = 'Ctrl J';
   const manifest = typeof chrome !== 'undefined' ? chrome.runtime?.getManifest?.() : null;
-  setText('#popup-version', `v${manifest?.version || '1.6.0'}`);
+  setText('#popup-version', `v${manifest?.version || '1.6.1'}`);
 
   try {
     state.settings = await getSettings();

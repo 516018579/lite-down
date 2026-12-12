@@ -619,7 +619,19 @@ async function openFile(item) {
     await chrome.downloads.open(item.id);
   } catch (error) {
     console.warn('[Lite Down] 打开文件失败', error);
-    toast('无法打开文件，可能已被移动或删除', 'error');
+    let entry = null;
+    let known = false;
+    try {
+      const rows = await chrome.downloads.search({ id: item.id });
+      entry = rows[0] || null;
+      known = true;
+    } catch { /* 查询失败时按“存在但打不开”处理 */ }
+    if (known && (!entry || entry.exists === false)) {
+      item.exists = false;
+      toast('文件已被移动或删除', 'error');
+    } else {
+      toast('无法打开文件，请检查系统默认应用', 'error');
+    }
     scheduleRefresh(80);
   }
 }
@@ -1039,7 +1051,7 @@ async function boot() {
   $('#logo-mark').innerHTML = LOGO_MARK;
   hydrateIcons(document);
   const manifest = typeof chrome !== 'undefined' ? chrome.runtime?.getManifest?.() : null;
-  const version = manifest?.version || '1.6.0';
+  const version = manifest?.version || '1.6.1';
   if ($('#app-version')) $('#app-version').textContent = `v${version}`;
   document.querySelectorAll('[data-version]').forEach((node) => { node.textContent = version; });
 

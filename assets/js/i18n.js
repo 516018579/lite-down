@@ -245,6 +245,7 @@ const EN = {
   '演示模式：这里会定位到文件夹': 'Demo mode: the file would be revealed in its folder',
   '演示模式：这里会打开下载文件夹': 'Demo mode: the downloads folder would open',
   '无法打开文件，可能已被移动或删除': 'Cannot open the file; it may have been moved or deleted',
+  '无法打开文件，请检查系统默认应用': 'Cannot open the file; check the default app for this file type',
   '暂停': 'Pause',
   '暂停下载': 'Pause download',
   '继续': 'Resume',
