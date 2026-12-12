@@ -100,6 +100,12 @@ function sizeLabel(item) {
   return bytes ? formatBytes(bytes) : '';
 }
 
+function speedLabel(item) {
+  if (item.state !== 'in_progress' || item.paused) return '';
+  const speed = state.speeds.get(item.id) || 0;
+  return speed > 0 ? formatSpeed(speed) : '连接中…';
+}
+
 function hostLabel(item) {
   return hostOf(item.url) || '本地文件';
 }
@@ -135,6 +141,7 @@ function rowMarkup(item, index) {
   const width = ratio === null ? 0 : Math.round(ratio * 100);
   const name = escapeHtml(displayName(item));
   const missing = isMissing(item);
+  const speed = speedLabel(item);
   const classes = `popup-item popup-item--${progressState(item)}${missing ? ' popup-item--missing' : ''}`;
   return `<div class="${classes}" data-id="${item.id}" role="listitem" style="--i: ${index}">
     <button class="popup-item__main" type="button" aria-label="${missing ? '文件已不在' : '打开'} ${name}">
@@ -146,7 +153,10 @@ function rowMarkup(item, index) {
         </span>
         <span class="popup-item__sub">
           <span class="popup-item__host">${escapeHtml(hostLabel(item))}</span>
-          <span class="popup-item__size">${escapeHtml(sizeLabel(item))}</span>
+          <span class="popup-item__stats">
+            <span class="popup-item__speed" data-visible="${speed ? 'true' : 'false'}">${escapeHtml(speed)}</span>
+            <span class="popup-item__size">${escapeHtml(sizeLabel(item))}</span>
+          </span>
         </span>
         <span class="progress popup-item__progress" data-state="${progressState(item)}">
           <span class="progress__fill" style="width: ${width}%"></span>
@@ -174,6 +184,13 @@ function updatePopupRow(row, item) {
   if (host) host.textContent = hostLabel(item);
   const size = $('.popup-item__size', row);
   if (size) size.textContent = sizeLabel(item);
+  const speed = $('.popup-item__speed', row);
+  if (speed) {
+    const nextSpeed = speedLabel(item);
+    if (speed.textContent !== nextSpeed) speed.textContent = nextSpeed;
+    const visible = String(Boolean(nextSpeed));
+    if (speed.dataset.visible !== visible) speed.dataset.visible = visible;
+  }
   const progress = $('.popup-item__progress', row);
   if (progress) {
     const nextState = progressState(item);
@@ -198,11 +215,18 @@ function updatePopupRow(row, item) {
 function updateSpeeds(items, now) {
   let total = 0;
   for (const item of items) {
-    if (item.state !== 'in_progress' || item.paused) continue;
-    const previous = state.lastBytes.get(item.id);
-    if (previous && now > previous.time) {
-      total += Math.max(0, (item.bytesReceived - previous.bytes) / ((now - previous.time) / 1000));
+    if (item.state !== 'in_progress' || item.paused) {
+      state.speeds.set(item.id, 0);
+      state.lastBytes.delete(item.id);
+      continue;
     }
+    const previous = state.lastBytes.get(item.id);
+    let speed = 0;
+    if (previous && now > previous.time) {
+      speed = Math.max(0, (item.bytesReceived - previous.bytes) / ((now - previous.time) / 1000));
+    }
+    total += speed;
+    state.speeds.set(item.id, speed);
     state.lastBytes.set(item.id, { bytes: item.bytesReceived, time: now });
   }
   state.speeds.set('total', total);
@@ -781,7 +805,7 @@ async function boot() {
   hydrateIcons(document);
   $('#popup-shortcut').textContent = 'Ctrl J';
   const manifest = typeof chrome !== 'undefined' ? chrome.runtime?.getManifest?.() : null;
-  setText('#popup-version', `v${manifest?.version || '1.5.0'}`);
+  setText('#popup-version', `v${manifest?.version || '1.6.0'}`);
 
   try {
     state.settings = await getSettings();
