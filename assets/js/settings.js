@@ -15,6 +15,7 @@ export const ACCENTS = {
 export const DEFAULT_SETTINGS = Object.freeze({
   /* 外观 */
   theme: 'auto',          // auto | light | dark
+  language: 'auto',       // auto | zh | en
   accent: 'cobalt',       // key of ACCENTS
   ambient: true,          // 动态环境光
   motion: true,           // 界面动效
@@ -32,6 +33,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
 
 const ENUMS = {
   theme: ['auto', 'light', 'dark'],
+  language: ['auto', 'zh', 'en'],
   accent: Object.keys(ACCENTS)
 };
 
@@ -44,6 +46,7 @@ export function normalizeSettings(raw) {
   const source = raw && typeof raw === 'object' ? raw : {};
   const next = { ...DEFAULT_SETTINGS };
   if (ENUMS.theme.includes(source.theme)) next.theme = source.theme;
+  if (ENUMS.language.includes(source.language)) next.language = source.language;
   if (ENUMS.accent.includes(source.accent)) next.accent = source.accent;
   for (const key of BOOLS) {
     if (typeof source[key] === 'boolean') next[key] = source[key];

@@ -80,6 +80,12 @@ function syncAccents() {
   }
 }
 
+function syncLanguage() {
+  for (const button of $$('[data-lang-choice]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.langChoice === state.settings.language));
+  }
+}
+
 function syncSwitches() {
   for (const control of $$('[data-setting]')) {
     control.setAttribute('aria-checked', String(Boolean(state.settings[control.dataset.setting])));
@@ -104,6 +110,7 @@ function updateShortcutStatus() {
 function syncAll() {
   syncThemeCards();
   syncAccents();
+  syncLanguage();
   syncSwitches();
   updateShortcutStatus();
 }
@@ -142,6 +149,12 @@ async function chooseTheme(theme) {
 async function chooseAccent(accent) {
   state.previewAccent = null;
   await commit({ accent });
+}
+
+async function chooseLanguage(language) {
+  if (language === state.settings.language) return;
+  await commit({ language });
+  location.reload();
 }
 
 /* ---------- 快捷键 ---------- */
@@ -288,7 +301,7 @@ async function boot() {
   $('#logo-mark').innerHTML = LOGO_MARK;
   hydrateIcons(document);
   const manifest = typeof chrome !== 'undefined' ? chrome.runtime?.getManifest?.() : null;
-  const version = manifest?.version || '1.6.1';
+  const version = manifest?.version || '1.6.2';
   document.querySelectorAll('[data-version]').forEach((node) => { node.textContent = version; });
 
   state.settings = await getSettings();
@@ -303,6 +316,9 @@ async function boot() {
   }
   for (const accent of $$('[data-accent-choice]')) {
     accent.addEventListener('click', () => chooseAccent(accent.dataset.accentChoice));
+  }
+  for (const button of $$('[data-lang-choice]')) {
+    button.addEventListener('click', () => chooseLanguage(button.dataset.langChoice));
   }
 
   for (const control of $$('[data-setting]')) {
@@ -331,6 +347,7 @@ async function boot() {
   $('#reset-settings').addEventListener('click', () => $('#reset-dialog').showModal());
   $('#reset-confirm').addEventListener('click', async () => {
     try {
+      const previousLanguage = state.settings.language;
       state.settings = await setSettings(DEFAULT_SETTINGS);
       state.previewTheme = null;
       state.previewAccent = null;
@@ -338,6 +355,10 @@ async function boot() {
       syncAll();
       markSaved();
       $('#reset-dialog').close();
+      if (previousLanguage !== state.settings.language) {
+        location.reload();
+        return;
+      }
       toast('已恢复默认设置');
     } catch (error) {
       toast('恢复失败，请稍后再试', 'error');
@@ -361,7 +382,12 @@ async function boot() {
   if (EXTENSION && chrome.storage?.onChanged) {
     chrome.storage.onChanged.addListener(async (changes, area) => {
       if (area !== 'local' || !changes.settings) return;
+      const previousLanguage = state.settings?.language;
       state.settings = await getSettings();
+      if (previousLanguage && previousLanguage !== state.settings.language) {
+        location.reload();
+        return;
+      }
       applyVisual();
       syncAll();
     });

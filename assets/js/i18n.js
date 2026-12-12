@@ -4,7 +4,8 @@
  * The UI is authored in Chinese and translated at render time. English is the
  * only additional locale for now. Language resolution order:
  *   1. ?lang=en / ?lang=zh  (handy for previews)
- *   2. the browser / extension UI language (zh* -> Chinese, everything else -> English)
+ *   2. the saved 设置 → 外观 → 界面语言 preference (zh / en)
+ *   3. the browser / extension UI language (zh* -> Chinese, everything else -> English)
  *
  * Static markup is localized once on init; a MutationObserver keeps dynamic
  * text (toasts, row states, counters, attributes) in sync.
@@ -34,8 +35,15 @@ const EN = {
   '浅色': 'Light',
   '深色': 'Dark',
   '跟随系统': 'System',
+  '跟随浏览器': 'Browser',
+  '界面语言': 'Language',
+  '显示语言': 'Display language',
+  '跟随浏览器，或固定为中文 / English。': 'Follow your browser, or pin the interface to Chinese / English.',
+  '下载页、弹窗与设置页会同步切换；切换后页面会重新载入。': 'The downloads page, popup, and settings switch together; the page reloads after a change.',
   '浅色主题': 'Light theme',
   '深色主题': 'Dark theme',
+  '切换到深色主题': 'Switch to dark theme',
+  '切换到浅色主题': 'Switch to light theme',
   '纸感暖白': 'Warm paper',
   '夜航墨黑': 'Midnight ink',
   '日出而作': 'Follows the sun',
@@ -397,11 +405,22 @@ function normalize(value) {
   return String(value).replace(/\s+/g, ' ').trim();
 }
 
+function readLanguagePreference() {
+  try {
+    const raw = localStorage.getItem('ld:settings');
+    const value = raw && JSON.parse(raw).language;
+    if (value === 'zh' || value === 'en') return value;
+  } catch { /* localStorage may be unavailable */ }
+  return 'auto';
+}
+
 function resolveLanguage() {
   try {
     const override = new URLSearchParams(location.search).get('lang');
     if (override === 'zh' || override === 'en') return override;
   } catch { /* no URL context (service worker) */ }
+  const preference = readLanguagePreference();
+  if (preference === 'zh' || preference === 'en') return preference;
   let raw = '';
   try {
     raw = (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getUILanguage && chrome.i18n.getUILanguage())
