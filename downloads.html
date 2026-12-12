@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN" data-page="downloads">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Lite Down · 轻下载</title>
+    <link rel="icon" type="image/png" href="assets/img/icon-32.png" />
+    <script src="assets/js/theme-boot.js"></script>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/downloads.css" />
+  </head>
+  <body data-page="downloads">
+    <div class="app">
+      <header class="topbar">
+        <div class="shell topbar__inner">
+          <a class="logo" href="downloads.html" aria-label="Lite Down 首页">
+            <span class="logo__mark" id="logo-mark"></span>
+            <span class="logo__name">Lite Down</span>
+            <span class="logo__version" id="app-version">v1.4.0</span>
+            <span class="logo__sub">轻下载</span>
+          </a>
+          <div class="topbar__actions">
+            <span class="topbar__shortcut" title="在网页中按下快捷键即可打开">
+              <span data-icon="keyboard" data-icon-size="15"></span>
+              <kbd id="shortcut-hint">Ctrl J</kbd>
+            </span>
+            <div class="theme-switch" role="group" aria-label="主题模式">
+              <button class="theme-switch__btn" type="button" data-theme-value="light" aria-label="浅色主题" title="浅色">
+                <span data-icon="sun" data-icon-size="15"></span>
+              </button>
+              <button class="theme-switch__btn" type="button" data-theme-value="auto" aria-label="跟随系统" title="跟随系统">
+                <span data-icon="monitor" data-icon-size="15"></span>
+              </button>
+              <button class="theme-switch__btn" type="button" data-theme-value="dark" aria-label="深色主题" title="深色">
+                <span data-icon="moon" data-icon-size="15"></span>
+              </button>
+            </div>
+            <a class="icon-btn topbar__settings" href="options.html" aria-label="打开设置" title="设置">
+              <span data-icon="settings" data-icon-size="18"></span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="shell">
+        <div class="demo-banner" id="demo-banner" hidden>
+          <span data-icon="info" data-icon-size="14"></span>
+          <span>演示模式 · 使用模拟数据预览界面，操作不会影响真实下载。</span>
+        </div>
+
+        <section class="hero">
+          <div class="hero__copy">
+            <p class="eyebrow reveal" style="--i: 0">download station · 本地优先</p>
+            <h1 class="display reveal" style="--i: 1">把下载，<br /><em>收进一处。</em></h1>
+            <p class="lede reveal" style="--i: 2">
+              接管浏览器的下载入口，用一张安静、清晰的清单，
+              查看进度、速度与去向。数据只留在这台设备上。
+            </p>
+            <div class="hero__actions reveal" style="--i: 3">
+              <button class="btn btn--primary btn--lg" type="button" id="hero-add">
+                <span data-icon="download" data-icon-size="17"></span>
+                新增下载
+              </button>
+              <a class="btn btn--ghost btn--lg" href="options.html">
+                <span data-icon="sparkles" data-icon-size="17"></span>
+                偏好设置
+              </a>
+              <span class="hero__hint"><span class="dot dot--live"></span><span id="hero-hint-text">实时同步浏览器下载</span></span>
+            </div>
+          </div>
+
+          <aside class="hero__panel glass reveal" style="--i: 2" aria-label="下载总览">
+            <div class="dial">
+              <svg class="dial__svg" viewBox="0 0 132 132" role="img" aria-label="当前下载总进度">
+                <circle class="dial__ticks" cx="66" cy="66" r="63"></circle>
+                <circle class="dial__track" cx="66" cy="66" r="55"></circle>
+                <circle class="dial__value" id="dial-value" cx="66" cy="66" r="55"></circle>
+              </svg>
+              <div class="dial__center">
+                <span class="dial__percent" id="dial-percent">—</span>
+                <span class="dial__label" id="dial-label">队列空闲</span>
+              </div>
+            </div>
+            <div class="hero__panel-side">
+              <p class="eyebrow">live throughput</p>
+              <div class="throughput">
+                <strong id="live-speed">0 B/s</strong>
+                <span id="live-count">0 个任务进行中</span>
+              </div>
+              <svg class="spark" viewBox="0 0 220 44" preserveAspectRatio="none" aria-hidden="true">
+                <path class="spark__base" d="M0 41 H220"></path>
+                <path class="spark__line" id="spark-line" d=""></path>
+              </svg>
+              <div class="hero__panel-foot">
+                <span class="live-tag" id="live-tag"><span class="dot dot--live"></span><span id="live-tag-text">实时</span></span>
+                <span id="live-eta">暂无下载</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="stats reveal" style="--i: 4" aria-label="下载统计">
+          <article class="stat glass">
+            <span class="stat__icon stat__icon--active" data-icon="download" data-icon-size="19"></span>
+            <div class="stat__body">
+              <p class="stat__label">下载中</p>
+              <strong class="stat__value" id="stat-active">0</strong>
+              <span class="stat__note" id="stat-active-note">队列空闲</span>
+            </div>
+          </article>
+          <article class="stat glass">
+            <span class="stat__icon stat__icon--done" data-icon="checkCircle" data-icon-size="19"></span>
+            <div class="stat__body">
+              <p class="stat__label">已完成</p>
+              <strong class="stat__value" id="stat-complete">0</strong>
+              <span class="stat__note" id="stat-complete-note">累计 0 B</span>
+            </div>
+          </article>
+          <article class="stat glass">
+            <span class="stat__icon stat__icon--paused" data-icon="pause" data-icon-size="19"></span>
+            <div class="stat__body">
+              <p class="stat__label">已暂停</p>
+              <strong class="stat__value" id="stat-paused">0</strong>
+              <span class="stat__note" id="stat-paused-note">没有暂停的任务</span>
+            </div>
+          </article>
+          <article class="stat glass">
+            <span class="stat__icon stat__icon--error" data-icon="alertTriangle" data-icon-size="19"></span>
+            <div class="stat__body">
+              <p class="stat__label">已中断</p>
+              <strong class="stat__value" id="stat-error">0</strong>
+              <span class="stat__note" id="stat-error-note">一切顺利</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="library glass reveal" style="--i: 6" aria-label="下载列表">
+          <div class="library__bar">
+            <div class="segmented library__tabs" role="tablist" aria-label="筛选下载">
+              <button type="button" role="tab" data-filter="all" aria-selected="true">
+                全部 <span class="tab-count" data-count="all">0</span>
+              </button>
+              <button type="button" role="tab" data-filter="active" aria-selected="false">
+                下载中 <span class="tab-count" data-count="active">0</span>
+              </button>
+              <button type="button" role="tab" data-filter="complete" aria-selected="false">
+                已完成 <span class="tab-count" data-count="complete">0</span>
+              </button>
+              <button type="button" role="tab" data-filter="error" aria-selected="false">
+                已中断 <span class="tab-count" data-count="error">0</span>
+              </button>
+            </div>
+            <div class="library__tools">
+              <label class="search">
+                <span data-icon="search" data-icon-size="16"></span>
+                <input class="input" id="search" type="search" placeholder="搜索文件名或来源" autocomplete="off" spellcheck="false" aria-label="搜索下载" />
+                <span class="search__hint" aria-hidden="true"><kbd>/</kbd></span>
+              </label>
+              <button class="btn btn--sm btn--ghost library__clear" type="button" id="clear-records" title="清除已完成和已中断的记录">
+                <span data-icon="trash" data-icon-size="15"></span>
+                清除
+              </button>
+              <button class="btn btn--sm library__add" type="button" id="add-download">
+                <span data-icon="download" data-icon-size="15"></span>
+                新增
+              </button>
+            </div>
+          </div>
+
+          <div class="list" id="download-list" role="list"></div>
+
+          <div class="empty" id="empty-state" hidden>
+            <span class="empty__art" data-icon="inbox" data-icon-size="28"></span>
+            <h3 id="empty-title">队列是空的</h3>
+            <p id="empty-copy">从浏览器下载任何文件，它会自动出现在这里。</p>
+            <button class="btn btn--sm" type="button" id="empty-add" hidden>
+              <span data-icon="download" data-icon-size="14"></span>
+              新增下载
+            </button>
+          </div>
+        </section>
+
+        <footer class="foot">
+          <span>Lite Down <span data-version>1.4.0</span> · 本地运行，不上传任何数据</span>
+          <span class="foot__right">
+            <span data-icon="hardDrive" data-icon-size="14"></span>
+            <button class="foot__link" type="button" id="open-folder">下载文件夹</button>
+            <span class="foot__sep">·</span>
+            <a class="foot__link" href="options.html">设置</a>
+          </span>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="add-dialog" aria-labelledby="add-title">
+      <form class="dialog__card" id="add-form" novalidate>
+        <span class="badge-soft">new task</span>
+        <h2 class="dialog__title" id="add-title">新增下载</h2>
+        <p class="dialog__body">粘贴一个可直链下载的地址，交给浏览器的下载引擎处理。</p>
+        <label class="field">
+          <span class="field__label">下载地址</span>
+          <input class="input" id="add-url" type="url" placeholder="https://example.com/file.zip" autocomplete="off" spellcheck="false" required />
+        </label>
+        <label class="field">
+          <span class="field__label">保存名称 <span class="muted">可选</span></span>
+          <input class="input" id="add-name" placeholder="file.zip" autocomplete="off" spellcheck="false" />
+        </label>
+        <p class="form-error" id="add-error" role="alert" hidden></p>
+        <div class="dialog__foot">
+          <button class="btn btn--ghost" type="button" data-close-dialog>取消</button>
+          <button class="btn btn--primary" type="submit" id="add-submit">开始下载</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+      <div class="dialog__card">
+        <h2 class="dialog__title" id="confirm-title">移除下载记录</h2>
+        <p class="dialog__body">
+          <span id="confirm-copy">将从列表中移除</span>
+          <strong id="confirm-name">这个文件</strong><span id="confirm-tail">。仅删除记录不会动到磁盘上的文件。</span>
+        </p>
+        <label class="check" id="confirm-file-wrap">
+          <input type="checkbox" id="confirm-delete-file" />
+          <span>同时删除磁盘上的文件</span>
+        </label>
+        <p class="form-error" id="confirm-error" role="alert" hidden></p>
+        <div class="dialog__foot">
+          <button class="btn btn--ghost" type="button" data-close-dialog>取消</button>
+          <button class="btn btn--danger" type="button" id="confirm-ok">移除</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="clear-dialog" aria-labelledby="clear-title">
+      <div class="dialog__card">
+        <h2 class="dialog__title" id="clear-title">清除下载记录</h2>
+        <p class="dialog__body">
+          将清除 <strong id="clear-count">0</strong> 条已完成或已中断的记录，正在下载的任务会保留。
+        </p>
+        <label class="check" id="clear-file-wrap">
+          <input type="checkbox" id="clear-delete-file" />
+          <span>同时删除磁盘上的文件</span>
+        </label>
+        <p class="form-error" id="clear-error" role="alert" hidden></p>
+        <div class="dialog__foot">
+          <button class="btn btn--ghost" type="button" data-close-dialog>取消</button>
+          <button class="btn btn--danger" type="button" id="clear-ok">清除</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast-host" id="toast-host" role="status" aria-live="polite"></div>
+
+    <script type="module" src="assets/js/downloads.js"></script>
+  </body>
+</html>

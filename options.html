@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>设置 · Lite Down</title>
+    <link rel="icon" type="image/png" href="assets/img/icon-32.png" />
+    <script src="assets/js/theme-boot.js"></script>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/options.css" />
+  </head>
+  <body data-page="options">
+    <div class="app">
+      <header class="topbar">
+        <div class="shell topbar__inner">
+          <div class="topbar__left">
+            <a class="logo" href="downloads.html" aria-label="返回下载管理">
+              <span class="logo__mark" id="logo-mark"></span>
+              <span class="logo__name">Lite Down</span>
+              <span class="logo__sub">偏好</span>
+            </a>
+            <a class="back-link" href="downloads.html">
+              <span data-icon="arrowLeft" data-icon-size="14"></span>
+              返回下载
+            </a>
+          </div>
+          <div class="topbar__actions">
+            <span class="save-state" id="save-state" aria-live="polite">
+              <span class="dot"></span>
+              <span id="save-text">自动保存</span>
+            </span>
+            <div class="theme-switch" role="group" aria-label="主题模式">
+              <button class="theme-switch__btn" type="button" data-theme-value="light" aria-label="浅色主题" title="浅色">
+                <span data-icon="sun" data-icon-size="15"></span>
+              </button>
+              <button class="theme-switch__btn" type="button" data-theme-value="auto" aria-label="跟随系统" title="跟随系统">
+                <span data-icon="monitor" data-icon-size="15"></span>
+              </button>
+              <button class="theme-switch__btn" type="button" data-theme-value="dark" aria-label="深色主题" title="深色">
+                <span data-icon="moon" data-icon-size="15"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="shell options">
+        <section class="options__intro">
+          <p class="eyebrow reveal" style="--i: 0">preferences · 偏好</p>
+          <h1 class="display reveal" style="--i: 1">设置，<em>恰到好处。</em></h1>
+          <p class="lede reveal" style="--i: 2">
+            只留下真正有用的开关。改动即时生效，并同步到所有已打开的 Lite Down 页面；
+            所有数据都留在这台设备上。
+          </p>
+        </section>
+
+        <nav class="settings-tabs reveal" style="--i: 3" role="tablist" aria-label="设置分类">
+          <button class="settings-tab" type="button" role="tab" id="tab-appearance" aria-controls="panel-appearance" aria-selected="true" data-tab="appearance">
+            <span class="settings-tab__num">01</span>
+            <span>外观</span>
+          </button>
+          <button class="settings-tab" type="button" role="tab" id="tab-behavior" aria-controls="panel-behavior" aria-selected="false" data-tab="behavior">
+            <span class="settings-tab__num">02</span>
+            <span>功能</span>
+          </button>
+        </nav>
+
+        <section class="panel-stack" id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance">
+          <article class="panel glass reveal" style="--i: 4">
+            <header class="panel__head">
+              <div>
+                <h2>主题</h2>
+                <p>跟随系统，或固定一种气质。</p>
+              </div>
+              <span class="panel__index">01 / 03</span>
+            </header>
+            <div class="theme-grid">
+              <button class="theme-card" type="button" data-theme-choice="light" aria-pressed="true">
+                <span class="theme-card__preview" data-preview="light" aria-hidden="true">
+                  <span class="tp-window">
+                    <span class="tp-bar"><i></i><i></i><i></i></span>
+                    <span class="tp-hero"></span>
+                    <span class="tp-row"></span>
+                    <span class="tp-row tp-row--short"></span>
+                  </span>
+                </span>
+                <span class="theme-card__foot">
+                  <span class="theme-card__text"><strong>浅色</strong><small>纸感暖白</small></span>
+                  <span class="theme-card__mark" data-icon="checkCircle" data-icon-size="16"></span>
+                </span>
+              </button>
+              <button class="theme-card" type="button" data-theme-choice="dark" aria-pressed="false">
+                <span class="theme-card__preview" data-preview="dark" aria-hidden="true">
+                  <span class="tp-window">
+                    <span class="tp-bar"><i></i><i></i><i></i></span>
+                    <span class="tp-hero"></span>
+                    <span class="tp-row"></span>
+                    <span class="tp-row tp-row--short"></span>
+                  </span>
+                </span>
+                <span class="theme-card__foot">
+                  <span class="theme-card__text"><strong>深色</strong><small>夜航墨黑</small></span>
+                  <span class="theme-card__mark" data-icon="checkCircle" data-icon-size="16"></span>
+                </span>
+              </button>
+              <button class="theme-card" type="button" data-theme-choice="auto" aria-pressed="false">
+                <span class="theme-card__preview" data-preview="auto" aria-hidden="true">
+                  <span class="tp-window">
+                    <span class="tp-bar"><i></i><i></i><i></i></span>
+                    <span class="tp-hero"></span>
+                    <span class="tp-row"></span>
+                    <span class="tp-row tp-row--short"></span>
+                  </span>
+                </span>
+                <span class="theme-card__foot">
+                  <span class="theme-card__text"><strong>跟随系统</strong><small>日出而作</small></span>
+                  <span class="theme-card__mark" data-icon="checkCircle" data-icon-size="16"></span>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <article class="panel glass reveal" style="--i: 5">
+            <header class="panel__head">
+              <div>
+                <h2>强调色</h2>
+                <p>一点点颜色，用在进度、按钮与焦点上。</p>
+              </div>
+              <span class="panel__index">02 / 03</span>
+            </header>
+            <div class="accents">
+              <button class="accent" type="button" data-accent-choice="cobalt" aria-pressed="true" style="--swatch: #2f5bff">
+                <span class="accent__dot"></span>
+                <span class="accent__text"><strong>钴蓝</strong><small>#2F5BFF</small></span>
+                <span class="accent__check" data-icon="check" data-icon-size="13"></span>
+              </button>
+              <button class="accent" type="button" data-accent-choice="jade" aria-pressed="false" style="--swatch: #0d8f74">
+                <span class="accent__dot"></span>
+                <span class="accent__text"><strong>青碧</strong><small>#0D8F74</small></span>
+                <span class="accent__check" data-icon="check" data-icon-size="13"></span>
+              </button>
+              <button class="accent" type="button" data-accent-choice="ember" aria-pressed="false" style="--swatch: #d94f2b">
+                <span class="accent__dot"></span>
+                <span class="accent__text"><strong>朱砂</strong><small>#D94F2B</small></span>
+                <span class="accent__check" data-icon="check" data-icon-size="13"></span>
+              </button>
+              <button class="accent" type="button" data-accent-choice="violet" aria-pressed="false" style="--swatch: #7448e0">
+                <span class="accent__dot"></span>
+                <span class="accent__text"><strong>紫藤</strong><small>#7448E0</small></span>
+                <span class="accent__check" data-icon="check" data-icon-size="13"></span>
+              </button>
+            </div>
+            <div class="accent-sample" aria-hidden="true">
+              <span class="accent-sample__bar"><span></span></span>
+              <span class="accent-sample__hint">强调色会同步到下载页的进度、环形图与操作高亮。</span>
+            </div>
+          </article>
+
+          <article class="panel glass reveal" style="--i: 6">
+            <header class="panel__head">
+              <div>
+                <h2>氛围</h2>
+                <p>让界面安静一点，或者活泼一点。</p>
+              </div>
+              <span class="panel__index">03 / 03</span>
+            </header>
+            <div class="setting">
+              <div class="setting__text">
+                <h3>动态环境光</h3>
+                <p>背景里缓慢漂移的柔光，会跟随强调色改变。</p>
+              </div>
+              <div class="setting__side">
+                <button class="switch" type="button" role="switch" aria-checked="true" data-setting="ambient" aria-label="动态环境光"></button>
+              </div>
+            </div>
+            <div class="setting">
+              <div class="setting__text">
+                <h3>界面动效</h3>
+                <p>列表入场、进度流光与页面过渡；关闭后更节省性能，也更克制。</p>
+              </div>
+              <div class="setting__side">
+                <button class="switch" type="button" role="switch" aria-checked="true" data-setting="motion" aria-label="界面动效"></button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel-stack" id="panel-behavior" role="tabpanel" aria-labelledby="tab-behavior" hidden>
+          <article class="panel glass reveal" style="--i: 4">
+            <header class="panel__head">
+              <div>
+                <h2>下载接管</h2>
+                <p>用这张安静的小页面，替掉浏览器自带的下载列表。</p>
+              </div>
+              <span class="panel__index">01 / 04</span>
+            </header>
+
+            <div class="setting">
+              <div class="setting__text">
+                <h3>替换浏览器下载页 <span class="badge-soft">核心</span></h3>
+                <p>在任意网页按下快捷键，打开 Lite Down 而不是浏览器内置的下载列表。</p>
+              </div>
+              <div class="setting__side">
+                <button class="switch" type="button" role="switch" aria-checked="true" data-setting="replaceDownloads" aria-label="替换浏览器下载页"></button>
+              </div>
+            </div>
+
+            <div class="shortcut-box">
+              <div class="shortcut-keys" aria-hidden="true">
+                <kbd>Ctrl</kbd><span>+</span><kbd>J</kbd>
+              </div>
+              <div class="shortcut-info">
+                <strong>网页内快捷键</strong>
+                <span>在网页里随时按下，立即唤出下载清单。</span>
+              </div>
+              <span class="pill pill--good" id="shortcut-status"><span class="dot"></span>已接管</span>
+            </div>
+
+            <div class="shortcut-extra">
+              <span class="shortcut-extra__label">
+                <span data-icon="keyboard" data-icon-size="14"></span>
+                备用快捷键
+              </span>
+              <kbd id="shortcut-command">Alt + J</kbd>
+              <button class="btn btn--ghost btn--sm" type="button" id="edit-shortcut">修改</button>
+              <span class="shortcut-extra__note" id="shortcut-note">可在浏览器的扩展快捷指令页调整。</span>
+            </div>
+
+            <div class="setting">
+              <div class="setting__text">
+                <h3>隐藏内置下载界面</h3>
+                <p>隐藏浏览器右下角的下载浮层与工具栏入口，只保留 Lite Down。关闭后会同时显示两套界面。</p>
+              </div>
+              <div class="setting__side">
+                <button class="switch" type="button" role="switch" aria-checked="true" data-setting="hideBuiltInUi" aria-label="隐藏内置下载界面"></button>
+              </div>
+            </div>
+
+            <div class="setting">
+              <div class="setting__text">
+                <h3>双击打开文件</h3>
+                <p>开启后，单击只做选中，双击文件名才会打开；关闭时单击文件名即可打开。可减少误触。</p>
+              </div>
+              <div class="setting__side">
+                <button class="switch" type="button" role="switch" aria-checked="false" data-setting="doubleClickOpen" aria-label="双击打开文件"></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel glass reveal" style="--i: 5">
+            <header class="panel__head">
+              <div>
+                <h2>删除行为</h2>
+                <p>决定移除一条记录时，磁盘上的文件怎么处理。</p>
+              </div>
+              <span class="panel__index">02 / 04</span>
+            </header>
+            <div class="setting">
+              <div class="setting__text">
+                <h3>删除记录时同时删除文件</h3>
+                <p>默认只移除下载记录，文件会留在原来的位置。开启后，确认弹窗会默认勾选删除文件。</p>
+              </div>
+              <div class="setting__side">
+                <button class="switch" type="button" role="switch" aria-checked="false" data-setting="deleteFileOnRemove" aria-label="删除记录时同时删除文件"></button>
+              </div>
+            </div>
+            <p class="inline-note" id="delete-note" hidden>
+              <span data-icon="alertTriangle" data-icon-size="15"></span>
+              开启后请留意确认弹窗：删除的文件不会进入废纸篓，操作无法撤销。
+            </p>
+          </article>
+
+          <article class="panel glass reveal" style="--i: 6">
+            <header class="panel__head">
+              <div>
+                <h2>提醒</h2>
+                <p>完成或出错时，给你一点恰到好处的反馈。</p>
+              </div>
+              <span class="panel__index">03 / 04</span>
+            </header>
+
+            <div class="notice-card">
+              <span class="notice-card__icon notice-card__icon--good" data-icon="checkCircle" data-icon-size="19"></span>
+              <div class="notice-card__text">
+                <h3>下载完成</h3>
+                <p>文件落盘后提醒你，并可以一键打开。</p>
+              </div>
+              <div class="notice-card__controls">
+                <span class="mini-toggle"><span>通知</span><button class="switch switch--sm" type="button" role="switch" aria-checked="true" data-setting="notifyComplete" aria-label="下载完成时显示通知"></button></span>
+                <span class="mini-toggle"><span>声音</span><button class="switch switch--sm" type="button" role="switch" aria-checked="true" data-setting="soundComplete" aria-label="下载完成时播放声音"></button></span>
+                <button class="icon-btn notice-card__preview" type="button" data-preview="complete" aria-label="试听完成提示音" title="试听完成提示音">
+                  <span data-icon="volume" data-icon-size="16"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="notice-card">
+              <span class="notice-card__icon notice-card__icon--bad" data-icon="alertTriangle" data-icon-size="19"></span>
+              <div class="notice-card__text">
+                <h3>下载中断</h3>
+                <p>网络、磁盘或服务器出错时，留下可重试的提示。</p>
+              </div>
+              <div class="notice-card__controls">
+                <span class="mini-toggle"><span>通知</span><button class="switch switch--sm" type="button" role="switch" aria-checked="true" data-setting="notifyError" aria-label="下载出错时显示通知"></button></span>
+                <span class="mini-toggle"><span>声音</span><button class="switch switch--sm" type="button" role="switch" aria-checked="true" data-setting="soundError" aria-label="下载出错时播放声音"></button></span>
+                <button class="icon-btn notice-card__preview" type="button" data-preview="error" aria-label="试听中断提示音" title="试听中断提示音">
+                  <span data-icon="volume" data-icon-size="16"></span>
+                </button>
+              </div>
+            </div>
+
+            <p class="inline-note inline-note--muted">
+              <span data-icon="info" data-icon-size="15"></span>
+              系统通知会使用 Lite Down 自己的声音，因此浏览器通知保持静音，避免响两次。
+            </p>
+          </article>
+
+          <article class="panel glass reveal" style="--i: 7">
+            <header class="panel__head">
+              <div>
+                <h2>关于与数据</h2>
+                <p>本地优先，不发送、不上传、不追踪。</p>
+              </div>
+              <span class="panel__index">04 / 04</span>
+            </header>
+            <div class="about">
+              <div class="about__item">
+                <span data-icon="hardDrive" data-icon-size="17"></span>
+                <div><strong>只读本机下载列表</strong><span>使用 Chrome 的 downloads 权限读取条目，所有设置保存在本地存储中。</span></div>
+              </div>
+              <div class="about__item">
+                <span data-icon="bell" data-icon-size="17"></span>
+                <div><strong>通知与声音</strong><span>通知由浏览器绘制；提示音在离屏页面里用 Web Audio 合成，不加载任何音频文件。</span></div>
+              </div>
+              <div class="about__item">
+                <span data-icon="sparkles" data-icon-size="17"></span>
+                <div><strong>版本 <span data-version>1.4.0</span></strong><span>Lite Down · 轻下载。为长时间看着也舒服而设计。</span></div>
+              </div>
+            </div>
+            <div class="about__actions">
+              <button class="btn btn--danger btn--sm" type="button" id="reset-settings">
+                <span data-icon="rotate" data-icon-size="14"></span>
+                恢复默认设置
+              </button>
+              <a class="btn btn--ghost btn--sm" href="downloads.html">
+                <span data-icon="download" data-icon-size="14"></span>
+                打开下载管理
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <footer class="foot">
+          <span>Lite Down <span data-version>1.4.0</span> · 设置会立即保存并同步</span>
+          <span class="foot__right">
+            <a class="foot__link" href="downloads.html">下载管理</a>
+            <span class="foot__sep">·</span>
+            <span>本地优先</span>
+          </span>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="reset-dialog" aria-labelledby="reset-title">
+      <div class="dialog__card">
+        <h2 class="dialog__title" id="reset-title">恢复默认设置</h2>
+        <p class="dialog__body">主题、强调色与全部功能开关都会回到初始状态。下载记录与文件不受影响。</p>
+        <div class="dialog__foot">
+          <button class="btn btn--ghost" type="button" data-close-dialog>取消</button>
+          <button class="btn btn--danger" type="button" id="reset-confirm">恢复默认</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast-host" id="toast-host" role="status" aria-live="polite"></div>
+
+    <script type="module" src="assets/js/options.js"></script>
+  </body>
+</html>

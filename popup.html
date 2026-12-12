@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Lite Down</title>
+    <script src="assets/js/theme-boot.js"></script>
+    <style>
+      html { background: #f3f1eb; color-scheme: light; }
+      html[data-theme="dark"] { background: #0b0d11; color-scheme: dark; }
+    </style>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/popup.css" />
+  </head>
+  <body data-page="popup">
+    <div class="popup">
+      <header class="popup__bar">
+        <a class="popup__brand" href="downloads.html" id="popup-logo" aria-label="Lite Down 下载管理器">
+          <span class="logo__mark logo__mark--sm" id="logo-mark"></span>
+          <span class="popup__brand-text">
+            <span class="popup__brand-line">
+              <span class="popup__brand-name">Lite Down</span>
+              <span class="popup__version" id="popup-version">v1.4.0</span>
+            </span>
+            <span class="popup__brand-sub">轻下载</span>
+          </span>
+        </a>
+        <div class="popup__bar-tools">
+          <span class="popup__live"><i aria-hidden="true"></i><span>LOCAL</span></span>
+          <button class="icon-btn popup__tool popup__tool--manager" type="button" id="open-manager" aria-label="打开下载管理器" title="打开下载管理器">
+            <span data-icon="external" data-icon-size="15"></span>
+          </button>
+          <button class="icon-btn popup__tool" type="button" id="theme-toggle" aria-label="切换主题" title="切换主题">
+            <span data-icon="moon" data-icon-size="15"></span>
+          </button>
+          <button class="icon-btn popup__tool popup__settings" type="button" id="open-settings" aria-label="设置" title="设置">
+            <span data-icon="settings" data-icon-size="16"></span>
+          </button>
+        </div>
+      </header>
+
+      <section class="popup__hero" aria-label="下载概览">
+        <div class="popup__hero-copy">
+          <span class="eyebrow">download dispatch</span>
+          <p class="popup__speed" id="popup-speed">正在读取本地队列…</p>
+          <div class="popup__chips">
+            <span class="popup__chip" id="popup-count">0 个任务</span>
+            <span class="popup__chip popup__chip--accent" id="popup-state"><i aria-hidden="true"></i>本地</span>
+          </div>
+        </div>
+        <div class="popup__dial" aria-label="总进度">
+          <svg viewBox="0 0 76 76" aria-hidden="true">
+            <circle class="popup__dial-track" cx="38" cy="38" r="31"></circle>
+            <circle class="popup__dial-value" id="popup-dial" cx="38" cy="38" r="31"></circle>
+          </svg>
+          <strong id="popup-percent">—</strong>
+          <small>总进度</small>
+        </div>
+      </section>
+
+      <div class="popup__searchrow">
+        <label class="search popup__search" for="popup-search">
+          <span data-icon="search" data-icon-size="14"></span>
+          <input class="input" id="popup-search" type="search" placeholder="搜索文件名或来源" autocomplete="off" spellcheck="false" aria-label="搜索下载" />
+        </label>
+        <span id="popup-more" class="popup__more">共 0 项</span>
+      </div>
+
+      <div class="popup__filters" role="tablist" aria-label="筛选下载">
+        <button type="button" role="tab" data-filter="all" aria-selected="true">
+          全部 <span data-count="all">0</span>
+        </button>
+        <button type="button" role="tab" data-filter="active" aria-selected="false">
+          下载中 <span data-count="active">0</span>
+        </button>
+        <button type="button" role="tab" data-filter="complete" aria-selected="false">
+          完成 <span data-count="complete">0</span>
+        </button>
+        <button type="button" role="tab" data-filter="error" aria-selected="false">
+          中断 <span data-count="error">0</span>
+        </button>
+      </div>
+
+      <div class="popup__scroll" id="popup-scroll">
+        <div class="popup__list" id="popup-list" role="list"></div>
+        <div class="popup__scrollbar" id="popup-scrollbar" aria-hidden="true">
+          <span class="popup__scrollthumb" id="popup-scrollthumb"></span>
+        </div>
+      </div>
+
+      <div class="popup__empty" id="popup-empty" hidden>
+        <span class="popup__empty-icon" data-icon="inbox" data-icon-size="20"></span>
+        <strong id="popup-empty-title">队列很安静</strong>
+        <span id="popup-empty-copy">从网页或管理器里开始下载，任务会落在这里。</span>
+      </div>
+
+      <footer class="popup__foot">
+        <div class="popup__footline">
+          <span class="popup__shortcut"><kbd id="popup-shortcut">Ctrl J</kbd> 随时唤出</span>
+          <div class="popup__foot-actions">
+            <button class="popup__clear" type="button" id="clear-records" title="清除已完成和已中断的记录" aria-label="清除已完成和已中断的记录" disabled>
+              <span data-icon="trash" data-icon-size="12"></span>
+              <span>清除</span>
+              <span class="popup__clear-count" id="clear-count" hidden>0</span>
+            </button>
+            <span class="popup__privacy">本地优先 · 不上传</span>
+          </div>
+        </div>
+      </footer>
+
+      <div class="popup__dialog" id="delete-dialog" hidden>
+        <div class="popup__dialog-backdrop" data-close-dialog></div>
+        <div class="popup__dialog-card" role="dialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-copy">
+          <span class="eyebrow">REMOVE TASK</span>
+          <h2 class="popup__dialog-title" id="delete-title">删除这条记录？</h2>
+          <p class="popup__dialog-copy" id="delete-copy">记录会从列表移除，文件是否一并删除由你决定。</p>
+          <label class="popup__delete-file">
+            <input type="checkbox" id="delete-file" />
+            <span>同时删除本地文件</span>
+          </label>
+          <p class="popup__dialog-note" id="delete-note">删除后无法恢复。</p>
+          <div class="popup__dialog-actions">
+            <button class="btn btn--ghost btn--sm" type="button" id="delete-cancel">取消</button>
+            <button class="btn btn--danger btn--sm" type="button" id="delete-confirm">删除</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup__dialog" id="clear-dialog" hidden>
+        <div class="popup__dialog-backdrop" data-close-clear></div>
+        <div class="popup__dialog-card" role="dialog" aria-modal="true" aria-labelledby="clear-title" aria-describedby="clear-copy">
+          <span class="eyebrow">CLEAR RECORDS</span>
+          <h2 class="popup__dialog-title" id="clear-title">清除下载记录？</h2>
+          <p class="popup__dialog-copy" id="clear-copy">将清除 <strong id="clear-dialog-count">0</strong> 条已完成或已中断的记录，正在下载的任务会保留。</p>
+          <label class="popup__delete-file">
+            <input type="checkbox" id="clear-delete-file" />
+            <span>同时删除本地文件</span>
+          </label>
+          <p class="popup__dialog-note">删除后无法恢复。</p>
+          <div class="popup__dialog-actions">
+            <button class="btn btn--ghost btn--sm" type="button" id="clear-cancel">取消</button>
+            <button class="btn btn--danger btn--sm" type="button" id="clear-confirm">清除</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup__toast" id="popup-toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <script type="module" src="assets/js/popup.js"></script>
+  </body>
+</html>

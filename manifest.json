@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Lite Down · 轻下载",
+  "short_name": "Lite Down",
+  "version": "1.4.0",
+  "description": "一个安静、好看的下载管理器：接管下载列表，完成与出错时提醒，还带一点恰好的声音。",
+  "minimum_chrome_version": "109",
+  "permissions": [
+    "downloads",
+    "downloads.ui",
+    "storage",
+    "notifications",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Lite Down",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/img/icon-16.png",
+      "32": "assets/img/icon-32.png",
+      "48": "assets/img/icon-48.png",
+      "128": "assets/img/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/img/icon-16.png",
+    "32": "assets/img/icon-32.png",
+    "48": "assets/img/icon-48.png",
+    "128": "assets/img/icon-128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "open-manager": {
+      "suggested_key": {
+        "default": "Alt+J",
+        "mac": "Alt+J"
+      },
+      "description": "打开 Lite Down 下载管理器"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
