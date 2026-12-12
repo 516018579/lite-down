@@ -810,7 +810,7 @@ async function boot() {
   hydrateIcons(document);
   $('#popup-shortcut').textContent = 'Ctrl J';
   const manifest = typeof chrome !== 'undefined' ? chrome.runtime?.getManifest?.() : null;
-  setText('#popup-version', `v${manifest?.version || '1.6.4'}`);
+  setText('#popup-version', `v${manifest?.version || '1.6.5'}`);
 
   try {
     state.settings = await getSettings();

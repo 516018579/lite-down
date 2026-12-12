@@ -1,4 +1,4 @@
-/* 在网页里接管 Ctrl+J（macOS 同时兼容 ⌘⇧J），打开 Lite Down。 */
+/* 在网页里接管 Ctrl+J（macOS 同时兼容 ⌘⇧J），打开 Lite Down 弹窗。 */
 (function () {
   const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '');
   let enabled = null;
@@ -25,7 +25,7 @@
     event.preventDefault();
     event.stopPropagation();
     try {
-      chrome.runtime.sendMessage({ type: 'OPEN_MANAGER', source: 'shortcut' }).catch(() => {});
+      chrome.runtime.sendMessage({ type: 'OPEN_POPUP', source: 'shortcut' }).catch(() => {});
     } catch (error) { /* ignore */ }
   }
 

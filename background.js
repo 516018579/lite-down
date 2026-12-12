@@ -27,6 +27,37 @@ function scheduleBadge() {
 
 let autoPopupAt = 0;
 let autoPopupBusy = false;
+let fallbackPopupId = null;
+
+async function openPopup() {
+  if (chrome.action?.openPopup) {
+    try {
+      await chrome.action.openPopup();
+      return true;
+    } catch (error) {
+      console.warn('[Lite Down] 无法打开工具栏弹窗，改用独立窗口', error);
+    }
+  }
+  try {
+    if (Number.isInteger(fallbackPopupId)) {
+      try {
+        await chrome.windows.update(fallbackPopupId, { focused: true });
+        return true;
+      } catch (error) { fallbackPopupId = null; }
+    }
+    const win = await chrome.windows.create({
+      url: chrome.runtime.getURL('popup.html'),
+      type: 'popup',
+      width: 384,
+      height: 600
+    });
+    fallbackPopupId = Number.isInteger(win?.id) ? win.id : null;
+    return true;
+  } catch (error) {
+    console.warn('[Lite Down] 无法打开独立弹窗', error);
+    return false;
+  }
+}
 
 async function maybeAutoOpenPopup() {
   if (autoPopupBusy || Date.now() - autoPopupAt < 1500) return;
@@ -286,6 +317,11 @@ chrome.commands.onCommand.addListener((command) => {
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || typeof message !== 'object') return;
+
+  if (message.type === 'OPEN_POPUP') {
+    openPopup();
+    return;
+  }
 
   if (message.type === 'OPEN_MANAGER') {
     openManager();
