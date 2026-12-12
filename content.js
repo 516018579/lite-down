@@ -1,5 +1,8 @@
-/* 在网页里接管 Ctrl+J（macOS 同时兼容 ⌘⇧J），打开 Lite Down 弹窗。 */
+/* 在网页里接管 Ctrl+J（macOS 同时兼容 ⌘J / ⌘⇧J），打开 Lite Down 弹窗。 */
 (function () {
+  if (window.__liteDownShortcutInstalled) return;
+  window.__liteDownShortcutInstalled = true;
+
   const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || '');
   let enabled = null;
 
@@ -15,7 +18,7 @@
     if (event.isComposing || event.key !== 'j' && event.key !== 'J') return false;
     if (isMac) {
       return (event.ctrlKey && !event.metaKey && !event.altKey) ||
-        (event.metaKey && event.shiftKey && !event.altKey);
+        (event.metaKey && !event.altKey);
     }
     return event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
   }

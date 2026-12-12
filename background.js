@@ -32,7 +32,10 @@ let fallbackPopupId = null;
 async function openPopup() {
   if (chrome.action?.openPopup) {
     try {
-      await chrome.action.openPopup();
+      await Promise.race([
+        chrome.action.openPopup(),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 600))
+      ]);
       return true;
     } catch (error) {
       console.warn('[Lite Down] 无法打开工具栏弹窗，改用独立窗口', error);
@@ -55,8 +58,30 @@ async function openPopup() {
     return true;
   } catch (error) {
     console.warn('[Lite Down] 无法打开独立弹窗', error);
+    try {
+      chrome.notifications.create('lite-down-popup-failed', {
+        type: 'basic',
+        iconUrl: ICON_URL,
+        title: 'Lite Down',
+        message: '无法打开弹窗，请点击浏览器工具栏的 Lite Down 图标。'
+      });
+    } catch (notifyError) { /* ignore */ }
     return false;
   }
+}
+
+async function injectShortcutIntoActiveTabs() {
+  if (!chrome.scripting?.executeScript) return;
+  try {
+    const tabs = await chrome.tabs.query({ active: true });
+    await Promise.all(tabs.map(async (tab) => {
+      if (tab.id == null || tab.discarded) return;
+      if (tab.url && !/^https?:/i.test(tab.url)) return;
+      try {
+        await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
+      } catch (error) { /* restricted pages are expected */ }
+    }));
+  } catch (error) { /* ignore */ }
 }
 
 async function maybeAutoOpenPopup() {
@@ -268,6 +293,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   await applyUiOptions();
   await refreshBadge();
   scheduleBadge();
+  await injectShortcutIntoActiveTabs();
   if (details.reason === 'install') {
     await openManager();
   }
@@ -276,6 +302,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 chrome.runtime.onStartup.addListener(async () => {
   await applyUiOptions();
   await refreshBadge();
+  await injectShortcutIntoActiveTabs();
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
