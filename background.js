@@ -70,10 +70,10 @@ async function openPopup() {
   }
 }
 
-async function injectShortcutIntoActiveTabs() {
+async function injectShortcutIntoOpenTabs() {
   if (!chrome.scripting?.executeScript) return;
   try {
-    const tabs = await chrome.tabs.query({ active: true });
+    const tabs = await chrome.tabs.query({});
     await Promise.all(tabs.map(async (tab) => {
       if (tab.id == null || tab.discarded) return;
       if (tab.url && !/^https?:/i.test(tab.url)) return;
@@ -293,7 +293,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   await applyUiOptions();
   await refreshBadge();
   scheduleBadge();
-  await injectShortcutIntoActiveTabs();
+  await injectShortcutIntoOpenTabs();
   if (details.reason === 'install') {
     await openManager();
   }
@@ -302,7 +302,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 chrome.runtime.onStartup.addListener(async () => {
   await applyUiOptions();
   await refreshBadge();
-  await injectShortcutIntoActiveTabs();
+  await injectShortcutIntoOpenTabs();
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
