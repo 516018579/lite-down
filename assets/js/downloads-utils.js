@@ -50,6 +50,14 @@ export function formatClock(timestamp) {
   return new Intl.DateTimeFormat(getLang() === 'en' ? 'en-US' : 'zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(timestamp));
 }
 
+/** Chrome 的 startTime / endTime 是 ISO 字符串，本地演示数据是毫秒数；统一成可比较、可格式化的时间戳。 */
+export function toTimestamp(value) {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+  if (!value) return 0;
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
 export function dayBucket(timestamp) {
   const date = new Date(timestamp);
   const now = new Date();

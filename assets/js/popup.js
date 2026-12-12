@@ -1,7 +1,7 @@
 import { getSettings, applyAppearance, patchSettings, resolveTheme } from './settings.js';
 import { iconMarkup, hydrateIcons, LOGO_MARK } from './icons.js';
-import { formatBytes, formatPercent, formatSpeed, basename, fileKind, hostOf } from './downloads-utils.js';
-import { initI18n } from './i18n.js';
+import { formatBytes, formatPercent, formatSpeed, formatMoment, toTimestamp, basename, fileKind, hostOf } from './downloads-utils.js';
+import { initI18n, t } from './i18n.js';
 
 initI18n();
 
@@ -81,7 +81,9 @@ function isMissing(item) {
 
 function statusText(item) {
   if (isMissing(item)) return '文件已不在';
-  if (item.state === 'complete') return '完成';
+  if (item.state === 'complete') {
+    return item.endTime ? `${t('完成')} · ${formatMoment(item.endTime)}` : '完成';
+  }
   if (item.state === 'interrupted') return '中断';
   if (item.paused) return '已暂停';
   const ratio = ratioOf(item);
@@ -273,8 +275,8 @@ function render() {
   const interrupted = state.items.filter((item) => item.state === 'interrupted');
   const totalSpeed = updateSpeeds(state.items, Date.now());
 
-  const allItems = [...active, ...interrupted, ...complete];
-  const display = allItems.filter((item) => matchesFilter(item) && matchesQuery(item));
+  // 弹窗与下载页统一按开始时间倒序；不再按状态分组，避免完成/中断任务被挪到末尾。
+  const display = state.items.filter((item) => matchesFilter(item) && matchesQuery(item));
   const list = $('#popup-list');
   const empty = $('#popup-empty');
 
@@ -394,7 +396,7 @@ async function refresh() {
   state.refreshing = true;
   try {
     state.items = await fetchItems();
-    state.items.sort((a, b) => (b.startTime || 0) - (a.startTime || 0));
+    state.items.sort((a, b) => toTimestamp(b.startTime) - toTimestamp(a.startTime));
     render();
   } catch (error) {
     console.warn('[Lite Down] 弹窗读取失败', error);
@@ -808,7 +810,7 @@ async function boot() {
   hydrateIcons(document);
   $('#popup-shortcut').textContent = 'Ctrl J';
   const manifest = typeof chrome !== 'undefined' ? chrome.runtime?.getManifest?.() : null;
-  setText('#popup-version', `v${manifest?.version || '1.6.2'}`);
+  setText('#popup-version', `v${manifest?.version || '1.6.3'}`);
 
   try {
     state.settings = await getSettings();

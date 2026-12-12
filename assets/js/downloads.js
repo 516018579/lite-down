@@ -3,7 +3,7 @@ import {
 } from './settings.js';
 import { iconMarkup, hydrateIcons, LOGO_MARK } from './icons.js';
 import {
-  formatBytes, formatSpeed, formatEta, formatPercent, formatClock, dayBucket,
+  formatBytes, formatSpeed, formatEta, formatPercent, formatClock, dayBucket, toTimestamp,
   hostOf, basename, fileKind, errorText, isSafeHttpUrl
 } from './downloads-utils.js';
 import { initI18n } from './i18n.js';
@@ -204,7 +204,7 @@ async function refresh() {
   state.refreshing = true;
   try {
     const items = await fetchItems();
-    items.sort((a, b) => (b.startTime || 0) - (a.startTime || 0));
+    items.sort((a, b) => toTimestamp(b.startTime) - toTimestamp(a.startTime));
     state.items = items;
     updateSpeeds(items, Date.now());
     render();
@@ -1051,7 +1051,7 @@ async function boot() {
   $('#logo-mark').innerHTML = LOGO_MARK;
   hydrateIcons(document);
   const manifest = typeof chrome !== 'undefined' ? chrome.runtime?.getManifest?.() : null;
-  const version = manifest?.version || '1.6.2';
+  const version = manifest?.version || '1.6.3';
   if ($('#app-version')) $('#app-version').textContent = `v${version}`;
   document.querySelectorAll('[data-version]').forEach((node) => { node.textContent = version; });
 
