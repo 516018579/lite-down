@@ -165,6 +165,8 @@ const EN = {
   '开启后请留意确认弹窗：删除的文件不会进入废纸篓，操作无法撤销。': 'When enabled, watch the confirmation: deleted files skip the trash and cannot be recovered.',
   '双击打开文件': 'Double-click to open',
   '开启后，单击只做选中，双击文件名才会打开；关闭时单击文件名即可打开。可减少误触。': 'When on, a single click selects and a double-click opens; when off, a single click opens. Helps avoid accidental opens.',
+  '开始下载时自动弹出弹窗': 'Open the popup when a download starts',
+  '下载一开始就自动打开 Lite Down 弹窗，方便查看进度。关闭后需要点扩展图标查看。': 'Open the Lite Down popup as soon as a download starts. When off, use the toolbar icon to check progress.',
   '只读本机下载列表': 'Reads your local download list',
   '使用 Chrome 的 downloads 权限读取条目，所有设置保存在本地存储中。': 'Uses Chrome\'s downloads permission to read entries; all settings stay in local storage.',
   '本地优先，不发送、不上传、不追踪。': 'Local first. Nothing sent, uploaded, or tracked.',

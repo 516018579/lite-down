@@ -25,6 +25,24 @@ function scheduleBadge() {
   badgeTimer = setTimeout(refreshBadge, 220);
 }
 
+let autoPopupAt = 0;
+let autoPopupBusy = false;
+
+async function maybeAutoOpenPopup() {
+  if (autoPopupBusy || Date.now() - autoPopupAt < 1500) return;
+  autoPopupBusy = true;
+  try {
+    const settings = await getSettings();
+    if (!settings.autoOpenPopup || !chrome.action?.openPopup) return;
+    await chrome.action.openPopup();
+    autoPopupAt = Date.now();
+  } catch (error) {
+    console.warn('[Lite Down] 无法自动打开弹窗', error);
+  } finally {
+    autoPopupBusy = false;
+  }
+}
+
 async function refreshBadge() {
   if (!chrome.downloads || !chrome.action) return;
   try {
@@ -234,7 +252,10 @@ chrome.storage.onChanged.addListener((changes, area) => {
   applyUiOptions();
 });
 
-chrome.downloads.onCreated.addListener(() => scheduleBadge());
+chrome.downloads.onCreated.addListener(() => {
+  scheduleBadge();
+  maybeAutoOpenPopup();
+});
 
 chrome.downloads.onChanged.addListener(async (delta) => {
   if (delta.state) {

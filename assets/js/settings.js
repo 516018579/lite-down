@@ -25,6 +25,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   hideBuiltInUi: true,    // 隐藏浏览器内置下载界面
   deleteFileOnRemove: false,
   doubleClickOpen: false, // 开启后需双击文件名才打开文件
+  autoOpenPopup: false,   // 下载开始时自动打开弹窗
   notifyComplete: true,
   notifyError: true,
   soundComplete: true,
@@ -38,7 +39,7 @@ const ENUMS = {
 };
 
 const BOOLS = [
-  'ambient', 'motion', 'replaceDownloads', 'hideBuiltInUi', 'deleteFileOnRemove', 'doubleClickOpen',
+  'ambient', 'motion', 'replaceDownloads', 'hideBuiltInUi', 'deleteFileOnRemove', 'doubleClickOpen', 'autoOpenPopup',
   'notifyComplete', 'notifyError', 'soundComplete', 'soundError'
 ];
 
