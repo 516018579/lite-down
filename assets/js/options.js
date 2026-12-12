@@ -301,7 +301,7 @@ async function boot() {
   $('#logo-mark').innerHTML = LOGO_MARK;
   hydrateIcons(document);
   const manifest = typeof chrome !== 'undefined' ? chrome.runtime?.getManifest?.() : null;
-  const version = manifest?.version || '1.6.6';
+  const version = manifest?.version || '1.6.7';
   document.querySelectorAll('[data-version]').forEach((node) => { node.textContent = version; });
 
   state.settings = await getSettings();

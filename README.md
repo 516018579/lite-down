@@ -22,7 +22,7 @@
 2. 点击「加载已解压的扩展程序」，选择本项目根目录（包含 `manifest.json` 的那一层）
 3. 建议将 Lite Down 固定到工具栏
 
-要求 Chrome / Edge 109+。也可以直接下载 [LiteDown-1.6.6.zip](docs/LiteDown-1.6.6.zip) 解压后加载。
+要求 Chrome / Edge 109+。也可以直接下载 [LiteDown-1.6.7.zip](docs/LiteDown-1.6.7.zip) 解压后加载。
 
 ## 文档
 
@@ -41,4 +41,4 @@ assets/            样式、脚本、图标
 docs/              README、预览图、可安装 zip
 ```
 
-当前版本 **1.6.6**。
+当前版本 **1.6.7**。
